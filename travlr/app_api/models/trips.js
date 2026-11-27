@@ -1,14 +1,18 @@
 const mongoose = require('mongoose');
 
+// Define the Trip schema
 const tripSchema = new mongoose.Schema({
     code: {
         type: String,
         required: true,
-        unique: true
+        index: true,
+        trim: true
     },
     name: {
         type: String,
-        required: true
+        required: true,
+        index: true,
+        trim: true
     },
     length: {
         type: String,
@@ -28,12 +32,17 @@ const tripSchema = new mongoose.Schema({
     },
     image: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     description: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     }
 });
 
-mongoose.model('trips', tripSchema);
+// Register the Trip model
+const Trip = mongoose.model('trips', tripSchema);
+
+module.exports = Trip;

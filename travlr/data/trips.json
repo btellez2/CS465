@@ -1,16 +1,31 @@
 [
   {
+    "code": "GAL001",
     "name": "Gale Reef",
+    "length": "5 days",
+    "start": "2027-07-10T00:00:00.000Z",
+    "resort": "Gale Reef Resort",
+    "perPerson": "$950",
     "image": "reef1.jpg",
     "description": "Gale Reef offers a glimpse of colorful coral in clear coastal waters."
   },
   {
+    "code": "DAW001",
     "name": "Dawson’s Reef",
+    "length": "7 days",
+    "start": "2027-06-15T00:00:00.000Z",
+    "resort": "Dawson's Reef Resort",
+    "perPerson": "$1,200",
     "image": "reef2.jpg",
     "description": "Dawson’s Reef is a destination for travelers who enjoy exploring marine life."
   },
   {
+    "code": "CLA001",
     "name": "Claire’s REEF",
+    "length": "6 days",
+    "start": "2027-08-20T00:00:00.000Z",
+    "resort": "Claire's Reef Resort",
+    "perPerson": "$1,100",
     "image": "reef3.jpg",
     "description": "Claire’s REEF gives visitors a place to enjoy the water and surrounding coastline."
   }
