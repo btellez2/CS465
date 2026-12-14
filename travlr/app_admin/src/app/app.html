@@ -1,8 +1,17 @@
 <nav class="navbar navbar-dark bg-dark">
   <div class="container">
+
     <a class="navbar-brand" routerLink="/">
       Travlr Getaways Administration
     </a>
+
+    <button
+      *ngIf="authentication.isLoggedIn()"
+      class="btn btn-outline-light"
+      (click)="logout()">
+      Logout
+    </button>
+
   </div>
 </nav>
 

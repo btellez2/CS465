@@ -1,3 +1,4 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -5,6 +6,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
 var cors = require('cors');
+var passport = require('passport');
 
 // Website routes
 var indexRouter = require('./routes/index');
@@ -13,6 +15,7 @@ var travelersRouter = require('./app_server/routes/index');
 
 // Connect to MongoDB and register the Trip model
 require('./app_api/models/db');
+require('./app_api/config/passport');
 
 // API routes
 var apiRouter = require('./app_api/routes/index');
@@ -41,6 +44,7 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(passport.initialize());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Website routes
@@ -50,6 +54,16 @@ app.use('/', travelersRouter);
 
 // API routes
 app.use('/api', apiRouter);
+// Handle unauthorized API requests
+app.use(function(err, req, res, next) {
+    if (err.name === 'UnauthorizedError') {
+        return res.status(401).json({
+            message: 'Unauthorized access'
+        });
+    }
+
+    next(err);
+});
 
 // Catch 404 errors
 app.use(function(req, res, next) {

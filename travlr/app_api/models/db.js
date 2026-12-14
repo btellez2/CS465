@@ -25,3 +25,4 @@ process.on('SIGINT', () => gracefulShutdown('app termination'));
 process.on('SIGTERM', () => gracefulShutdown('app shutdown'));
 
 require('./trips');
+require('./user');
